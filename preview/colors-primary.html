@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>WLC · Cores Primárias</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--wlc-alabaster); }
+  .frame { padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .label { font-family: var(--font-sans); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-weight: 700; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .swatch { display: flex; flex-direction: column; gap: 6px; }
+  .chip { width: 160px; height: 90px; border-radius: 14px; box-shadow: var(--shadow-sm); }
+  .name { font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--fg-1); }
+  .hex  { font-family: monospace; font-size: 11px; color: var(--fg-3); }
+  .role { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="label">Cores Primárias WLC</div>
+  <div class="row">
+    <div class="swatch">
+      <div class="chip" style="background:#E74041;"></div>
+      <div class="role">CTA · destaque</div>
+      <div class="name">Imperial Red</div>
+      <div class="hex">#E74041</div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#242258;"></div>
+      <div class="role">âncora · texto</div>
+      <div class="name">Space Cadet</div>
+      <div class="hex">#242258</div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#F5EFE8; border:1px solid #E6DDD3;"></div>
+      <div class="role">fundo principal</div>
+      <div class="name">Alabaster</div>
+      <div class="hex">#F5EFE8</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

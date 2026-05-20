@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>WLC · Botões</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--wlc-alabaster); }
+  .frame { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-family: var(--font-sans); width: 88px; flex-shrink: 0; }
+  .btn {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 0;
+    padding: 12px 24px;
+    border-radius: var(--r-pill);
+    transition: opacity 150ms;
+  }
+  .btn:hover { opacity: .88; }
+  .btn-primary   { background: var(--wlc-imperial-red); color: #fff; box-shadow: var(--shadow-glow-red); }
+  .btn-secondary { background: transparent; color: var(--wlc-space-cadet); border: 1.5px solid var(--wlc-space-cadet); }
+  .btn-navy      { background: var(--wlc-space-cadet); color: #fff; }
+  .btn-yellow    { background: var(--wlc-chinese-yellow); color: var(--wlc-space-cadet); }
+  .btn-ghost     { background: transparent; color: var(--wlc-imperial-red); padding: 12px 16px; }
+  .btn-sm  { padding: 8px 16px; font-size: 13px; }
+  .btn-lg  { padding: 16px 32px; font-size: 16px; }
+  .divider { height: 1px; background: var(--wlc-alabaster-mid); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="row">
+    <span class="section-label">Sizes</span>
+    <button class="btn btn-primary btn-sm">Reservar</button>
+    <button class="btn btn-primary">Reservar agora</button>
+    <button class="btn btn-primary btn-lg">Reservar agora</button>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <span class="section-label">Variants</span>
+    <button class="btn btn-primary">Ir ao Chile</button>
+    <button class="btn btn-secondary">Saiba mais</button>
+    <button class="btn btn-navy">Ver passeios</button>
+    <button class="btn btn-yellow">Mais vendido</button>
+    <button class="btn btn-ghost">Cancelar</button>
+  </div>
+</div>
+</body>
+</html>

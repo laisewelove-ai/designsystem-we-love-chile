@@ -1,0 +1,274 @@
+/* ==========================================================================
+   We Love Chile — Colors & Type
+   ==========================================================================
+   Usage: @import this file or link it. All tokens exposed as CSS vars.
+   Brand: WLC (Laise Mesquita) — turismo Chile, aventura + emoção
+   Prefix: --wlc-  (distinct from --wlb- and --wlh-)
+   ========================================================================== */
+
+/* ---------- Lufga (primária — todos os pesos) ---------- */
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-thin.otf') format('opentype'); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-thin-italic.otf') format('opentype'); font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-extra-light.otf') format('opentype'); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-extra-light-italic.otf') format('opentype'); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-light-italic.otf') format('opentype'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-italic.otf') format('opentype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-medium.otf') format('opentype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-medium-italic.otf') format('opentype'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-semibold.otf') format('opentype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-semibold-italic.otf') format('opentype'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-bold-italic.otf') format('opentype'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-extra-bold.otf') format('opentype'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-extra-bold-italic.otf') format('opentype'); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-black.otf') format('opentype'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('./fonts/lufga-black-italic.otf') format('opentype'); font-weight: 900; font-style: italic; font-display: swap; }
+
+/* ---------- Summer (display expressivo — destaque de títulos) ---------- */
+@font-face { font-family: 'Summer'; src: url('./fonts/Summer-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ---------- Caferus Slim (elegante — subtítulos) ---------- */
+@font-face { font-family: 'Caferus'; src: url('./fonts/Caferus-Slim.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* ---------- Zupa-Lumpa (expressivo/display — selos e badges) ---------- */
+@font-face { font-family: 'Zupa Lumpa'; src: url('./fonts/Zupa-Lumpa.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* ---------- Blauer Brush (pincelada manual — equivalente ao Chalkiez WLB) ---------- */
+@font-face { font-family: 'Blauer Brush'; src: url('./fonts/Blauer-Brush.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* ---------- Chaloopswoo BD Regular (decorativa) ---------- */
+@font-face { font-family: 'Chaloopswoo'; src: url('./fonts/Chaloopswoo-BD.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* ==========================================================================
+     PALETTE — 9 cores oficiais WLC
+     ========================================================================== */
+
+  /* Primária */
+  --wlc-imperial-red:     #E74041;   /* primária · CTAs · destaque emocional */
+  --wlc-space-cadet:      #242258;   /* âncora · textos · fundos sérios */
+
+  /* Suporte frio */
+  --wlc-powder-blue:      #9FD9D8;   /* leveza · frescor · backgrounds suaves */
+  --wlc-green-blue:       #2164AE;   /* confiança · destaques secundários */
+  --wlc-skobeloff:        #027071;   /* natureza · aventura · cor de apoio */
+
+  /* Neutros */
+  --wlc-alabaster:        #F5EFE8;   /* fundo principal · elegância neutra */
+
+  /* Acentos */
+  --wlc-midnight:         #7C287B;   /* sofisticação · acentos premium */
+  --wlc-chinese-yellow:   #FCB415;   /* energia · otimismo · tags e badges */
+  --wlc-terra-cotta:      #EB6952;   /* calor · acolhimento · complementar ao red */
+
+  /* Derivados utilitários */
+  --wlc-imperial-red-light: #F5A0A0;  /* hover/fundo sobre red */
+  --wlc-space-cadet-90:   #2E2B6A;   /* texto over dark */
+  --wlc-alabaster-mid:    #E6DDD3;   /* dividers sobre fundo claro */
+  --wlc-white:            #FFFCF8;   /* branco quente */
+
+  /* ==========================================================================
+     SEMÂNTICAS — foreground / background / accent
+     ========================================================================== */
+  --fg-1:           var(--wlc-space-cadet);
+  --fg-2:           #3E3B72;
+  --fg-3:           #7A7899;
+  --fg-on-dark:     var(--wlc-white);
+  --fg-on-dark-muted: rgba(255,252,248,.55);
+  --bg-1:           var(--wlc-alabaster);    /* página */
+  --bg-2:           var(--wlc-white);        /* card */
+  --bg-dark:        var(--wlc-space-cadet);  /* hero escuro */
+  --accent:         var(--wlc-imperial-red); /* CTA padrão */
+  --accent-2:       var(--wlc-green-blue);
+  --accent-3:       var(--wlc-chinese-yellow);
+  --accent-brush:   var(--wlc-imperial-red); /* Blauer Brush accent — sempre red */
+
+  /* ==========================================================================
+     TIPOGRAFIA — famílias
+     ========================================================================== */
+  --font-sans:    'Lufga', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Summer', 'Caveat Brush', cursive;        /* títulos expressivos */
+  --font-slim:    'Caferus', 'Mulish', ui-sans-serif, sans-serif; /* elegante/subtítulo */
+  --font-display2: 'Zupa Lumpa', 'Permanent Marker', cursive; /* selos/badges */
+  --font-brush:   'Blauer Brush', 'Permanent Marker', cursive; /* pincelada manual */
+  --font-deco:    'Chaloopswoo', cursive;                    /* decorativa */
+
+  /* ==========================================================================
+     ESCALA TIPOGRÁFICA — Instagram-first (carrossel 1080×1350)
+     ========================================================================== */
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-base: 16px;
+  --fs-md:   18px;
+  --fs-lg:   22px;
+  --fs-xl:   28px;
+  --fs-2xl:  36px;
+  --fs-3xl:  48px;
+  --fs-4xl:  64px;
+  --fs-5xl:  88px;
+  --fs-6xl:  120px;
+
+  --lh-tight: .9;
+  --lh-snug:  1.1;
+  --lh-base:  1.5;
+  --lh-loose: 1.75;
+
+  --tracking-wide:  .08em;   /* eyebrows */
+  --tracking-tight: -.02em;  /* display */
+
+  /* ==========================================================================
+     ESPAÇAMENTO
+     ========================================================================== */
+  --sp-0: 0;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ==========================================================================
+     RADII
+     ========================================================================== */
+  --r-xs:   4px;
+  --r-sm:   8px;
+  --r-md:   14px;
+  --r-lg:   20px;
+  --r-xl:   28px;
+  --r-pill: 999px;
+
+  /* ==========================================================================
+     SHADOWS — tintadas com Space Cadet
+     ========================================================================== */
+  --shadow-sm:  0 2px 6px rgba(36,34,88,.06);
+  --shadow-md:  0 8px 24px rgba(36,34,88,.10);
+  --shadow-lg:  0 18px 48px rgba(36,34,88,.14);
+  --shadow-glow-red: 0 0 0 3px rgba(231,64,65,.22);
+
+  /* ==========================================================================
+     BORDERS
+     ========================================================================== */
+  --bw-1: 1px;
+  --bw-2: 2px;
+  --bw-3: 3px;
+  --border-soft: 1px solid rgba(36,34,88,.08);
+  --border-mid:  1px solid rgba(36,34,88,.14);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+html { font-family: var(--font-sans); color: var(--fg-1); background: var(--bg-1); }
+body { font-family: var(--font-sans); }
+
+/* ==========================================================================
+   CLASSES UTILITÁRIAS — tipografia WLC
+   ========================================================================== */
+
+/* --- Títulos com Lufga --- */
+.wlc-h1, h1.wlc, .wlc-prose h1 {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: var(--fs-5xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.wlc-h2, h2.wlc, .wlc-prose h2 {
+  font-weight: 800;
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.wlc-h3, h3.wlc, .wlc-prose h3 {
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+/* --- Texto display expressivo (Summer) --- */
+.wlc-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  color: var(--accent);
+}
+
+/* --- Elegante (Caferus Slim) --- */
+.wlc-slim {
+  font-family: var(--font-slim);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+/* --- Pincelada (Blauer Brush) --- */
+.wlc-brush {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  color: var(--accent-brush);
+  line-height: .95;
+}
+
+/* --- Eyebrow / categoria --- */
+.wlc-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: var(--accent);
+}
+
+/* --- Body / prose --- */
+.wlc-body, .wlc-prose p {
+  font-size: var(--fs-base);
+  line-height: var(--lh-loose);
+  color: var(--fg-2);
+}
+.wlc-caption {
+  font-size: var(--fs-xs);
+  color: var(--fg-3);
+}
+
+/* --- Selo / badge (Zupa Lumpa) --- */
+.wlc-script-stamp {
+  font-family: var(--font-display2);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--wlc-imperial-red);
+}
+
+/* --- Utilitários de display --- */
+.wlc-display-black { font-weight: 900; letter-spacing: -.03em; line-height: .9; }
+
+.wlc-pill-highlight {
+  display: inline-block;
+  background: var(--wlc-chinese-yellow);
+  color: var(--wlc-space-cadet);
+  padding: 2px 12px;
+  border-radius: var(--r-pill);
+}
+.wlc-block-highlight {
+  display: inline-block;
+  background: var(--wlc-powder-blue);
+  color: var(--wlc-space-cadet);
+  padding: 0 8px;
+}
+.wlc-tag-red {
+  display: inline-block;
+  background: var(--wlc-imperial-red);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>WLC · Spacing Scale</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--wlc-alabaster); }
+  .frame { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .label-top { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-family: var(--font-sans); margin-bottom: 8px; }
+  .row { display: flex; align-items: center; gap: 16px; }
+  .token { font-family: monospace; font-size: 11px; color: var(--fg-3); width: 56px; }
+  .val   { font-family: monospace; font-size: 11px; color: var(--fg-2); width: 40px; }
+  .bar   { background: var(--wlc-powder-blue); border-radius: 4px; height: 20px; }
+  .divider { height: 1px; background: var(--wlc-alabaster-mid); margin: 4px 0; }
+  .section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-family: var(--font-sans); margin-top: 12px; }
+  .radii-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-top: 8px; }
+  .r-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .r-box { background: var(--wlc-imperial-red); opacity: .25; width: 56px; height: 56px; }
+  .r-label { font-size: 10px; font-family: monospace; color: var(--fg-3); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="label-top">Escala de Espaçamento</div>
+  <div class="row"><span class="token">--sp-1</span><span class="val">4px</span><div class="bar" style="width:4px;"></div></div>
+  <div class="row"><span class="token">--sp-2</span><span class="val">8px</span><div class="bar" style="width:8px;"></div></div>
+  <div class="row"><span class="token">--sp-3</span><span class="val">12px</span><div class="bar" style="width:12px;"></div></div>
+  <div class="row"><span class="token">--sp-4</span><span class="val">16px</span><div class="bar" style="width:16px;"></div></div>
+  <div class="row"><span class="token">--sp-5</span><span class="val">24px</span><div class="bar" style="width:24px;"></div></div>
+  <div class="row"><span class="token">--sp-6</span><span class="val">32px</span><div class="bar" style="width:32px;"></div></div>
+  <div class="row"><span class="token">--sp-7</span><span class="val">48px</span><div class="bar" style="width:48px;"></div></div>
+  <div class="row"><span class="token">--sp-8</span><span class="val">64px</span><div class="bar" style="width:64px;"></div></div>
+  <div class="row"><span class="token">--sp-9</span><span class="val">96px</span><div class="bar" style="width:96px;"></div></div>
+  <div class="divider"></div>
+  <div class="section">Radii</div>
+  <div class="radii-row">
+    <div class="r-cell"><div class="r-box" style="border-radius:4px;"></div><div class="r-label">--r-xs · 4px</div></div>
+    <div class="r-cell"><div class="r-box" style="border-radius:8px;"></div><div class="r-label">--r-sm · 8px</div></div>
+    <div class="r-cell"><div class="r-box" style="border-radius:14px;"></div><div class="r-label">--r-md · 14px</div></div>
+    <div class="r-cell"><div class="r-box" style="border-radius:20px;"></div><div class="r-label">--r-lg · 20px</div></div>
+    <div class="r-cell"><div class="r-box" style="border-radius:28px;"></div><div class="r-label">--r-xl · 28px</div></div>
+    <div class="r-cell"><div class="r-box" style="border-radius:999px;"></div><div class="r-label">--r-pill · 999px</div></div>
+  </div>
+</div>
+</body>
+</html>
