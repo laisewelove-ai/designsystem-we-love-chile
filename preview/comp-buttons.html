@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
+<script src="../wlc-icons.js"></script>
+<style>
+  .stack { display:flex; flex-direction:column; gap:14px; }
+  .btn { font-family:var(--font-sans); font-weight:600; font-size:15px; border-radius:999px; padding:13px 24px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:9px; }
+  .btn svg { width:17px; height:17px; }
+  .primary { background:var(--wlc-imperial-red); color:#fff; box-shadow:var(--shadow-pop); }
+  .secondary { background:transparent; color:var(--wlc-space-cadet); border:1.5px solid var(--wlc-space-cadet); }
+  .yellow { background:var(--wlc-chinese-yellow); color:var(--wlc-space-cadet); }
+  .ghost { background:transparent; color:var(--wlc-green-blue); padding-left:8px; padding-right:8px; }
+  .sm { font-size:13px; padding:9px 18px; }
+</style></head>
+<body>
+  <p class="card-label">Buttons · pill radius, sentence case</p>
+  <div class="stack">
+    <div class="row">
+      <button class="btn primary"><span id="i1"></span>Reservar agora</button>
+      <button class="btn secondary">Ver roteiro</button>
+      <button class="btn yellow">Falar no WhatsApp</button>
+      <button class="btn ghost">Saiba mais →</button>
+    </div>
+    <div class="row">
+      <button class="btn primary sm">Reservar</button>
+      <button class="btn secondary sm">Detalhes</button>
+      <button class="btn yellow sm">Tags</button>
+    </div>
+  </div>
+  <script>document.getElementById('i1').innerHTML = WLC.icon('estrela-bussola');</script>
+</body></html>

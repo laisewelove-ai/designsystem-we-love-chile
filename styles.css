@@ -1,0 +1,24 @@
+/* ============================================================
+   WE LOVE CHILE · Caderno Secreto — Design System entry point
+   Consumers link THIS one file. It pulls in every layer in
+   dependency order: tokens + fonts first, then components,
+   then infographics and tables.
+   ============================================================ */
+
+/* Foundations — color, type tokens, @font-face, base text roles */
+@import "colors_and_type.css";
+
+/* Component layer — polaroids, post-its, stamps, badges, cards */
+@import "components-caderno.css";
+
+/* Infographics — turism extras (km, sun, gauges, calendars…) */
+@import "infograficos-extra.css";
+
+/* Roteiro & logística + v2 extras */
+@import "extras-v2.css";
+
+/* Infographics in vivid color (iv-* stat / price cards) */
+@import "infograficos-vivos.css";
+
+/* Comparison tables (tx-* striped / highlighted) */
+@import "tabelas-extra.css";

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
+<script src="../wlc-icons.js"></script>
+<style>
+  .row { gap:20px; align-items:center; }
+  .seal { width:118px; height:118px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; flex:none; box-shadow:var(--shadow-md); }
+  .seal svg { width:30px; height:30px; margin-bottom:5px; }
+  .seal .big { font-family:'Zupa Lumpa'; font-size:17px; line-height:.95; }
+  .seal .sm { font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; margin-top:4px; opacity:.85; font-weight:700; }
+  .ribbon { display:inline-flex; align-items:center; gap:8px; background:var(--wlc-imperial-red); color:#fff; font-family:'Zupa Lumpa'; font-size:18px; padding:9px 20px; border-radius:6px; }
+  .ribbon svg { width:20px; height:20px; }
+</style></head>
+<body>
+  <p class="card-label">Stamps, seals & badges · Zupa Lumpa</p>
+  <div class="row">
+    <div class="seal" style="background:var(--wlc-chinese-yellow);color:var(--wlc-space-cadet)"><span id="s1"></span><span class="big">El Colorado</span><span class="sm">Destino WLC</span></div>
+    <div class="seal" style="background:var(--wlc-skobeloff);color:#fff"><span id="s2"></span><span class="big">Portillo</span><span class="sm">Aventura</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="ribbon"><span id="s3"></span>Vamos pra neve</span>
+      <span class="ribbon" style="background:var(--wlc-green-blue)"><span id="s4"></span>Atacama 2026</span>
+    </div>
+  </div>
+  <script>document.getElementById('s1').innerHTML=WLC.icon('silhueta-andes');document.getElementById('s2').innerHTML=WLC.icon('arvore-pinheiro');document.getElementById('s3').innerHTML=WLC.icon('nuvem-vermelha');document.getElementById('s4').innerHTML=WLC.icon('cactus');</script>
+</body></html>

@@ -1,0 +1,35 @@
+<!-- @dsCard group="Spacing" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .wrap { display:flex; gap:18px; }
+  .group { flex:1; }
+  .sub { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--fg3); font-weight:700; margin:0 0 12px; }
+  .radii { display:flex; gap:14px; align-items:flex-end; }
+  .rad { background:var(--wlc-powder-blue); border:1.5px solid var(--wlc-skobeloff); }
+  .rl { font-size:10px; color:var(--fg2); text-align:center; margin-top:6px; }
+  .shadows { display:flex; gap:16px; }
+  .sh { width:74px; height:58px; background:var(--surface); border-radius:14px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:9.5px; color:var(--fg2); }
+</style></head>
+<body>
+  <p class="card-label">Radii & tinted elevation</p>
+  <div class="wrap">
+    <div class="group">
+      <p class="sub">Corner radii</p>
+      <div class="radii">
+        <div><div class="rad" style="width:64px;height:46px;border-radius:999px"></div><div class="rl">pill · chips/btn</div></div>
+        <div><div class="rad" style="width:58px;height:46px;border-radius:20px"></div><div class="rl">20 · card</div></div>
+        <div><div class="rad" style="width:58px;height:46px;border-radius:28px"></div><div class="rl">28 · modal</div></div>
+      </div>
+    </div>
+    <div class="group">
+      <p class="sub">Shadows · tinted Space Cadet</p>
+      <div class="shadows">
+        <div class="sh" style="box-shadow:var(--shadow-sm)">sm</div>
+        <div class="sh" style="box-shadow:var(--shadow-md)">md</div>
+        <div class="sh" style="box-shadow:var(--shadow-lg)">lg</div>
+      </div>
+    </div>
+  </div>
+</body></html>

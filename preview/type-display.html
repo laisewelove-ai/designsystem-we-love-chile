@@ -1,38 +1,30 @@
+<!-- @dsCard group="Type" -->
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<title>WLC · Type Display</title>
-<link rel="stylesheet" href="../colors_and_type.css">
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
 <style>
-  html, body { margin: 0; padding: 0; background: var(--wlc-alabaster); }
-  .frame { padding: 28px 32px; display: flex; flex-direction: column; gap: 20px; }
-  .label { font-family: var(--font-sans); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-weight: 700; margin-bottom: 4px; }
-  .note  { font-size: 10px; color: #C13B2E; font-family: var(--font-sans); font-weight: 600; }
-  .divider { height: 1px; background: var(--wlc-alabaster-mid); }
-</style>
-</head>
+  .spec { display:flex; flex-direction:column; gap:13px; }
+  .line { display:flex; align-items:baseline; gap:14px; border-bottom:1px solid var(--border); padding-bottom:11px; }
+  .line:last-child { border-bottom:none; }
+  .samp { line-height:1; color:var(--fg1); }
+  .meta { margin-left:auto; text-align:right; flex:none; }
+  .fam { font-size:12px; font-weight:700; color:var(--fg1); }
+  .role { font-size:10px; color:var(--fg3); }
+</style></head>
 <body>
-<div class="frame">
-  <div>
-    <div class="label">Summer Bold — Display expressivo <span class="note">(frases de impacto, covers)</span></div>
-    <div style="font-family: var(--font-display); font-size: 90px; line-height: .95; color: var(--accent);">Chile te chama.</div>
+  <p class="card-label">Display & expressive families · max 3–5 words each</p>
+  <div class="spec">
+    <div class="line"><span class="samp" style="font-family:'Summer Bold';font-size:34px;color:var(--wlc-imperial-red)">Vamos pra neve</span>
+      <span class="meta"><div class="fam">Summer Bold</div><div class="role">covers · impacto</div></span></div>
+    <div class="line"><span class="samp" style="font-family:'Chalkiez';font-size:32px;color:var(--wlc-midnight)">Cordilheira</span>
+      <span class="meta"><div class="fam">Chalkiez</div><div class="role">headlines · selos</div></span></div>
+    <div class="line"><span class="samp" style="font-family:'Blauer Brush';font-size:34px;color:var(--wlc-terra-cotta)">inesquecível</span>
+      <span class="meta"><div class="fam">Blauer Brush</div><div class="role">script emocional</div></span></div>
+    <div class="line"><span class="samp" style="font-family:'Zupa Lumpa';font-size:28px;color:var(--wlc-skobeloff)">Valle Nevado</span>
+      <span class="meta"><div class="fam">Zupa Lumpa</div><div class="role">stamps · badges</div></span></div>
+    <div class="line"><span class="samp" style="font-family:'Chaloopswoo';font-size:34px;color:var(--wlc-green-blue)">2.640m</span>
+      <span class="meta"><div class="fam">Chaloopswoo BD</div><div class="role">numerais display</div></span></div>
+    <div class="line"><span class="samp" style="font-family:'Caferus Slim';font-size:26px;color:var(--fg2)">a neve te espera</span>
+      <span class="meta"><div class="fam">Caferus Slim</div><div class="role">subtítulos · citações</div></span></div>
   </div>
-  <div class="divider"></div>
-  <div>
-    <div class="label">Blauer Brush — Pincelada manual <span class="note">(acentos emocionais)</span></div>
-    <div style="font-family: var(--font-brush); font-size: 72px; line-height: 1; color: var(--accent);">Aventura!</div>
-  </div>
-  <div class="divider"></div>
-  <div>
-    <div class="label">Zupa-Lumpa — Selos e badges</div>
-    <div style="font-family: var(--font-display2); font-size: 64px; line-height: 1; color: var(--wlc-chinese-yellow);">El Colorado</div>
-  </div>
-  <div class="divider"></div>
-  <div>
-    <div class="label">Caferus Slim — Elegante / subtítulos</div>
-    <div style="font-family: var(--font-slim); font-size: 36px; line-height: 1.2; color: var(--fg-1);">Sua primeira neve começa aqui.</div>
-  </div>
-</div>
-</body>
-</html>
+</body></html>

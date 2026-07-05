@@ -1,0 +1,34 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
+<script src="../wlc-icons.js"></script>
+<style>
+  body { padding-bottom:26px; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .tour { background:var(--surface); border-radius:20px; box-shadow:var(--shadow-md); overflow:hidden; }
+  .top { height:80px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .top svg { width:48px; height:48px; color:#fff; }
+  .badge { position:absolute; top:10px; right:10px; background:var(--wlc-chinese-yellow); color:var(--wlc-space-cadet); font-size:10px; font-weight:700; padding:4px 9px; border-radius:999px; }
+  .body { padding:13px 15px 16px; }
+  .ey { font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:700; color:var(--wlc-imperial-red); }
+  .ti { font-family:var(--font-sans); font-weight:700; font-size:18px; margin:3px 0 5px; color:var(--fg1); }
+  .meta { font-size:12px; color:var(--fg2); }
+  .price { margin-top:9px; font-family:var(--font-numeral); font-size:22px; color:var(--wlc-green-blue); }
+</style></head>
+<body>
+  <p class="card-label">Cards · 20px radius, tinted shadow, warm surface</p>
+  <div class="cards">
+    <div class="tour">
+      <div class="top" style="background:var(--wlc-green-blue)"><span id="a"></span><span class="badge">Mais vendido</span></div>
+      <div class="body"><span class="ey">Cordilheira</span><div class="ti">Valle Nevado</div>
+        <div class="meta">Dia inteiro · transporte + ingresso</div><div class="price">R$ 690</div></div>
+    </div>
+    <div class="tour">
+      <div class="top" style="background:var(--wlc-midnight)"><span id="b"></span></div>
+      <div class="body"><span class="ey">Noturno</span><div class="ti">Tour astronômico</div>
+        <div class="meta">Observatório · Vale do Elqui</div><div class="price">R$ 540</div></div>
+    </div>
+  </div>
+  <script>document.getElementById('a').innerHTML=WLC.icon('silhueta-andes');document.getElementById('b').innerHTML=WLC.icon('estrela-bussola');</script>
+</body></html>

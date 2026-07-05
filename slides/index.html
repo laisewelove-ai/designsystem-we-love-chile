@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Slides" name="Slide kit — presentation deck" subtitle="8 colorful 16:9 slide templates · arrow keys / click to navigate" viewport="1280x720" -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Love Chile — Slide kit</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="../wlc-icons.js"></script>
+<style>
+  deck-stage:not(:defined) { visibility: hidden; }
+  html, body { margin: 0; background: #11102b; }
+
+  /* ---- shared slide scaffolding (1920×1080 canvas) ---- */
+  .s { width: 100%; height: 100%; position: relative; overflow: hidden;
+       font-family: var(--font-sans); color: var(--fg1); background: var(--wlc-alabaster); }
+  .pad { position: absolute; inset: 0; padding: 110px 128px; display: flex; flex-direction: column; }
+  .ey { font-size: 26px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .ic { display: inline-flex; line-height: 0; }
+  .wlc-art { display: inline-block; line-height: 0; }
+
+  /* corner logo */
+  .corner-logo { position: absolute; bottom: 56px; right: 64px; height: 40px; opacity: .9; }
+  .corner-logo.rev { opacity: 1; }
+
+  /* ---- 1 · COVER ---- */
+  .cover { background: var(--wlc-space-cadet); display: flex; flex-direction: column; }
+  .cover .band { height: 200px; width: 100%; object-fit: cover; flex: none; }
+  .cover .body { flex: 1; display: flex; align-items: center; gap: 40px; padding: 40px 128px 70px; }
+  .cover .text { flex: 1; }
+  .cover .logo-top { height: 70px; margin-bottom: 36px; display: block; }
+  .cover h1 { font-family: var(--font-display); font-size: 140px; line-height: .94; color: #fff; margin: 24px 0 0; }
+  .cover .sub { font-family: var(--font-slim); font-size: 42px; color: var(--wlc-powder-blue); margin: 34px 0 0; max-width: 900px; }
+  .cover .heart { width: 500px; flex: none; }
+
+  /* ---- 2 · SECTION DIVIDER ---- */
+  .divider { background: var(--wlc-imperial-red); color: #fff; }
+  .divider .num { font-family: var(--font-numeral); font-size: 360px; line-height: .8; color: rgba(255,255,255,.22); position: absolute; top: 40px; right: 90px; }
+  .divider .pad { justify-content: center; }
+  .divider .kick { font-size: 26px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--wlc-chinese-yellow); }
+  .divider h2 { font-family: var(--font-chalk); font-size: 150px; line-height: .92; margin: 18px 0 0; max-width: 1100px; }
+  .divider .art { position: absolute; left: 128px; bottom: 90px; }
+
+  /* ---- 3 · AGENDA / LIST ---- */
+  .agenda h2 { font-size: 76px; font-weight: 800; margin: 0 0 8px; letter-spacing: -.01em; }
+  .agenda .list { margin-top: 54px; display: flex; flex-direction: column; gap: 30px; }
+  .agenda .row { display: flex; align-items: center; gap: 34px; padding-bottom: 28px; border-bottom: 2px solid var(--border); }
+  .agenda .row:last-child { border-bottom: none; }
+  .agenda .badge { width: 92px; height: 92px; border-radius: 24px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .agenda .rt { font-size: 44px; font-weight: 700; }
+  .agenda .rd { font-size: 28px; color: var(--fg2); margin-top: 2px; }
+
+  /* ---- 4 · TOUR CARDS ---- */
+  .tours { background: var(--wlc-powder-blue); }
+  .tours h2 { font-size: 72px; font-weight: 800; margin: 0; }
+  .tours .grid { margin-top: 56px; display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; }
+  .tcard { background: var(--surface); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; }
+  .tcard .top { height: 240px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .tcard .bdg { position: absolute; top: 22px; right: 22px; background: var(--wlc-chinese-yellow); color: var(--wlc-space-cadet); font-size: 22px; font-weight: 700; padding: 9px 20px; border-radius: 999px; }
+  .tcard .b { padding: 34px 36px 40px; }
+  .tcard .ey2 { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .tcard .ti { font-size: 48px; font-weight: 700; margin: 8px 0 10px; }
+  .tcard .mt { font-size: 26px; color: var(--fg2); }
+  .tcard .pr { font-family: var(--font-numeral); font-size: 52px; color: var(--wlc-green-blue); margin-top: 22px; }
+
+  /* ---- 5 · BIG STATS ---- */
+  .stats h2 { font-size: 72px; font-weight: 800; margin: 0; max-width: 1100px; }
+  .stats .grid { margin-top: auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 50px; }
+  .stats .stat .v { font-family: var(--font-numeral); font-size: 168px; line-height: .82; }
+  .stats .stat .l { font-size: 30px; color: var(--fg2); margin-top: 10px; max-width: 380px; }
+
+  /* ---- 6 · QUOTE ---- */
+  .quote { background: var(--wlc-skobeloff); color: #fff; }
+  .quote .pad { justify-content: center; }
+  .quote .mark { font-family: var(--font-brush); font-size: 80px; color: var(--wlc-chinese-yellow); }
+  .quote blockquote { font-family: var(--font-slim); font-size: 96px; line-height: 1.08; margin: 10px 0 0; max-width: 1450px; }
+  .quote .by { font-size: 30px; margin-top: 50px; color: var(--wlc-powder-blue); font-weight: 600; }
+  .quote .art { position: absolute; right: 90px; bottom: 0; }
+
+  /* ---- 7 · TWO COLUMN ---- */
+  .two { display: flex; }
+  .two .half { flex: 1; padding: 110px 96px; display: flex; flex-direction: column; }
+  .two .L { background: var(--wlc-alabaster); }
+  .two .R { background: var(--wlc-midnight); color: #fff; }
+  .two h3 { font-size: 56px; font-weight: 800; margin: 22px 0 26px; }
+  .two .R h3 { color: #fff; }
+  .two p { font-size: 30px; line-height: 1.5; color: var(--fg2); margin: 0; }
+  .two .R p { color: var(--wlc-powder-blue); }
+  .two .tag { font-size: 24px; font-weight: 700; letter-spacing:.16em; text-transform: uppercase; }
+  .two .li { display: flex; gap: 20px; align-items: flex-start; font-size: 30px; margin-top: 22px; }
+
+  /* ---- 8 · CLOSING ---- */
+  .closing { background: var(--wlc-imperial-red); color: #fff; }
+  .closing .pad { justify-content: center; align-items: flex-start; }
+  .closing h2 { font-family: var(--font-display); font-size: 124px; line-height: .98; margin: 0; max-width: 1300px; }
+  .closing .row { display: flex; gap: 18px; margin-top: 48px; }
+  .closing .btn { background: #fff; color: var(--wlc-imperial-red); font-size: 32px; font-weight: 700; padding: 22px 44px; border-radius: 999px; }
+  .closing .btn.gh { background: transparent; color: #fff; border: 3px solid #fff; }
+  .closing .seal { position: absolute; right: 120px; top: 50%; transform: translateY(-50%) rotate(-8deg); }
+  .closing .contact { position: absolute; left: 128px; bottom: 70px; font-size: 26px; opacity:.9; display:flex; gap:34px; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 · COVER -->
+  <section data-label="Cover" class="s cover">
+    <img class="band" src="../assets/stamps/wlc-stamp-padrao-horizontal.jpg" alt="">
+    <div class="body">
+      <div class="text">
+        <img class="logo-top" src="../assets/logos/wlc-logo-monocromatico-creme.png" alt="We Love Chile">
+        <p class="ey" style="color:var(--wlc-chinese-yellow)">Temporada de neve · 2026</p>
+        <h1>Vamos pra neve</h1>
+        <p class="sub">A gente cuida do ônibus. Você cuida da memória.</p>
+      </div>
+      <img class="heart" src="../assets/logos/wlc-logo-coracao-icones-colorido.png" alt="">
+    </div>
+  </section>
+
+  <!-- 2 · SECTION DIVIDER -->
+  <section data-label="Section" class="s divider">
+    <span class="num">01</span>
+    <div class="pad">
+      <span class="kick">Como funciona</span>
+      <h2>Da sua casa<br>até a neve</h2>
+      <span class="art" data-art="shuttle-van" style="width:360px"></span>
+    </div>
+  </section>
+
+  <!-- 3 · AGENDA -->
+  <section data-label="Agenda" class="s agenda">
+    <div class="pad">
+      <p class="ey">Roteiro</p>
+      <h2>O que te espera no Chile</h2>
+      <div class="list">
+        <div class="row">
+          <span class="badge" style="background:var(--wlc-chinese-yellow)"><span class="ic" data-icon="silhueta-andes" data-color="var(--wlc-space-cadet)" style="width:48px;height:48px"></span></span>
+          <div><div class="rt">Cordilheira dos Andes</div><div class="rd">El Colorado, Valle Nevado e Farellones — a neve mais perto de Santiago.</div></div>
+        </div>
+        <div class="row">
+          <span class="badge" style="background:var(--wlc-skobeloff)"><span class="ic" data-icon="estrela-bussola" data-color="#fff" style="width:48px;height:48px"></span></span>
+          <div><div class="rt">Tour astronômico</div><div class="rd">Os céus mais limpos do mundo, no Vale do Elqui e no Atacama.</div></div>
+        </div>
+        <div class="row">
+          <span class="badge" style="background:var(--wlc-midnight)"><span class="ic" data-icon="taca-vinho" data-color="#fff" style="width:48px;height:48px"></span></span>
+          <div><div class="rt">Vinhos & gastronomia</div><div class="rd">Vinícolas, mercados e a melhor comida de Santiago.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · TOUR CARDS -->
+  <section data-label="Tours" class="s tours">
+    <div class="pad">
+      <p class="ey">Passeios mais vendidos</p>
+      <h2>Escolha sua aventura</h2>
+      <div class="grid">
+        <div class="tcard">
+          <div class="top" style="background:var(--wlc-green-blue)"><span class="ic" data-icon="silhueta-andes" data-color="#fff" style="width:120px;height:120px"></span><span class="bdg">Mais vendido</span></div>
+          <div class="b"><div class="ey2">Cordilheira</div><div class="ti">Valle Nevado</div><div class="mt">Dia inteiro · transporte + ingresso</div><div class="pr">R$ 690</div></div>
+        </div>
+        <div class="tcard">
+          <div class="top" style="background:var(--wlc-terra-cotta)"><span class="ic" data-icon="nuvem-vermelha" data-color="#fff" style="width:120px;height:120px"></span></div>
+          <div class="b"><div class="ey2">Família</div><div class="ti">Farellones</div><div class="mt">Meio dia · primeira neve, sem fila</div><div class="pr">R$ 520</div></div>
+        </div>
+        <div class="tcard">
+          <div class="top" style="background:var(--wlc-midnight)"><span class="ic" data-icon="estrela-bussola" data-color="#fff" style="width:120px;height:120px"></span></div>
+          <div class="b"><div class="ey2">Noturno</div><div class="ti">Astronômico</div><div class="mt">Vale do Elqui · observatório</div><div class="pr">R$ 540</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · BIG STATS -->
+  <section data-label="Stats" class="s stats">
+    <div class="pad">
+      <p class="ey">Por que a gente</p>
+      <h2>Mais de oito mil brasileiros já foram com a WLC</h2>
+      <div class="grid">
+        <div class="stat"><div class="v" style="color:var(--wlc-green-blue)">2.640<span style="font-size:.6em">m</span></div><div class="l">de altitude no Valle Nevado</div></div>
+        <div class="stat"><div class="v" style="color:var(--wlc-imperial-red)">+8.000</div><div class="l">brasileiros levados à neve</div></div>
+        <div class="stat"><div class="v" style="color:var(--wlc-chinese-yellow)">4,9</div><div class="l">avaliação média dos passeios</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · QUOTE -->
+  <section data-label="Quote" class="s quote">
+    <div class="pad">
+      <span class="mark">a melhor parte?</span>
+      <blockquote>“Foi a primeira vez do meu filho na neve. A gente só precisou aparecer — o resto a WLC resolveu.”</blockquote>
+      <div class="by">Carla M. · viajou pra El Colorado em julho</div>
+    </div>
+    <span class="art" data-art="paisagem-3cards-teal" style="width:560px"></span>
+  </section>
+
+  <!-- 7 · TWO COLUMN -->
+  <section data-label="Compare" class="s two">
+    <div class="half L">
+      <span class="tag" style="color:var(--accent)">Por conta própria</span>
+      <h3>Muita logística</h3>
+      <div class="li"><span class="ic" data-icon="nuvem-vermelha" data-color="var(--wlc-imperial-red)" style="width:40px;height:40px"></span><span>Aluguel de carro com pneu de neve e correntes</span></div>
+      <div class="li"><span class="ic" data-icon="nuvem-vermelha" data-color="var(--wlc-imperial-red)" style="width:40px;height:40px"></span><span>Estrada de montanha fechada sem aviso</span></div>
+      <div class="li"><span class="ic" data-icon="nuvem-vermelha" data-color="var(--wlc-imperial-red)" style="width:40px;height:40px"></span><span>Ingressos esgotados na bilheteria</span></div>
+    </div>
+    <div class="half R">
+      <span class="tag" style="color:var(--wlc-chinese-yellow)">Com a WLC</span>
+      <h3>Só curtir</h3>
+      <div class="li"><span class="ic" data-icon="estrela-bussola" data-color="var(--wlc-chinese-yellow)" style="width:40px;height:40px"></span><span>Van na porta do hotel, com motorista local</span></div>
+      <div class="li"><span class="ic" data-icon="estrela-bussola" data-color="var(--wlc-chinese-yellow)" style="width:40px;height:40px"></span><span>Roteiro flexível, ingresso garantido</span></div>
+      <div class="li"><span class="ic" data-icon="estrela-bussola" data-color="var(--wlc-chinese-yellow)" style="width:40px;height:40px"></span><span>Um amigo brasileiro que já foi dezenas de vezes</span></div>
+    </div>
+  </section>
+
+  <!-- 8 · CLOSING -->
+  <section data-label="Closing" class="s closing">
+    <div class="pad">
+      <p class="ey" style="color:var(--wlc-chinese-yellow)">Bora pro Chile?</p>
+      <h2>El Colorado te espera. E a neve também.</h2>
+      <div class="row">
+        <span class="btn">Montar minha viagem</span>
+        <span class="btn gh">Falar no WhatsApp</span>
+      </div>
+    </div>
+    <span class="seal"></span>
+    <div class="contact"><span>welovechile.com.br</span><span>@welovechile</span></div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+<script>
+  // Hydrate brand icons + decorative elements into static slide markup.
+  function hydrate(root){
+    root.querySelectorAll('[data-icon]').forEach(el=>{
+      if(el.dataset.done) return; el.dataset.done=1;
+      el.classList.add('ic');
+      if(el.dataset.color) el.style.color = el.dataset.color;
+      el.innerHTML = WLC.icon(el.dataset.icon);
+    });
+    root.querySelectorAll('[data-art]').forEach(el=>{
+      if(el.dataset.done) return; el.dataset.done=1;
+      el.classList.add('wlc-art');
+      el.innerHTML = WLC.element(el.dataset.art);
+    });
+    // closing seal (round Zupa-Lumpa destination stamp)
+    const seal = root.querySelector('.closing .seal');
+    if(seal && !seal.dataset.done){ seal.dataset.done=1;
+      seal.innerHTML = `<div style="width:300px;height:300px;border-radius:50%;background:var(--wlc-chinese-yellow);color:var(--wlc-space-cadet);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--shadow-lg)">
+        <div style="width:78px;height:78px;color:var(--wlc-space-cadet);margin-bottom:14px">${WLC.icon('silhueta-andes')}</div>
+        <div style="font-family:var(--font-stamp);font-size:44px;line-height:.95">El Colorado</div>
+        <div style="font-size:20px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:10px">Destino WLC</div></div>`;
+    }
+  }
+  hydrate(document);
+</script>
+</body>
+</html>

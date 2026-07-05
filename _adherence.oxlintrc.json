@@ -1,0 +1,189 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "image-slot.js",
+              "slides/**",
+              "ui_kits/components/**",
+              "wlc-icons.js"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Lufga|Summer Bold|Caferus Slim|Blauer Brush|Chalkiez|Zupa Lumpa|Chaloopswoo))/i]",
+        "message": "Font not provided by the design system. Available: Lufga, Summer Bold, Caferus Slim, Blauer Brush, Chalkiez, Zupa Lumpa, Chaloopswoo."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--accent",
+      "--accent-warm",
+      "--bg",
+      "--border",
+      "--fg1",
+      "--fg2",
+      "--fg3",
+      "--font-brush",
+      "--font-chalk",
+      "--font-display",
+      "--font-numeral",
+      "--font-sans",
+      "--font-slim",
+      "--font-stamp",
+      "--fs-body",
+      "--fs-display",
+      "--fs-eyebrow",
+      "--fs-h1",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-lead",
+      "--fs-sm",
+      "--highlight",
+      "--lh-body",
+      "--lh-snug",
+      "--lh-tight",
+      "--link",
+      "--on-accent",
+      "--radius-card",
+      "--radius-chip",
+      "--radius-modal",
+      "--radius-pill",
+      "--radius-sm",
+      "--shadow-lg",
+      "--shadow-md",
+      "--shadow-pop",
+      "--shadow-sm",
+      "--space-2xl",
+      "--space-lg",
+      "--space-md",
+      "--space-sm",
+      "--space-xl",
+      "--space-xs",
+      "--surface",
+      "--surface-2",
+      "--wlc-alabaster",
+      "--wlc-border-warm",
+      "--wlc-chinese-yellow",
+      "--wlc-cream",
+      "--wlc-green-blue",
+      "--wlc-imperial-red",
+      "--wlc-ink-40",
+      "--wlc-ink-60",
+      "--wlc-midnight",
+      "--wlc-powder-blue",
+      "--wlc-skobeloff",
+      "--wlc-space-cadet",
+      "--wlc-terra-cotta",
+      "--wlc-white"
+    ],
+    "tokenKinds": {
+      "--wlc-imperial-red": "color",
+      "--wlc-space-cadet": "spacing",
+      "--wlc-alabaster": "color",
+      "--wlc-green-blue": "color",
+      "--wlc-chinese-yellow": "color",
+      "--wlc-powder-blue": "color",
+      "--wlc-terra-cotta": "color",
+      "--wlc-midnight": "color",
+      "--wlc-skobeloff": "color",
+      "--wlc-cream": "color",
+      "--wlc-white": "color",
+      "--wlc-border-warm": "color",
+      "--wlc-ink-60": "color",
+      "--wlc-ink-40": "color",
+      "--bg": "color",
+      "--surface": "color",
+      "--surface-2": "color",
+      "--fg1": "color",
+      "--fg2": "color",
+      "--fg3": "color",
+      "--accent": "color",
+      "--accent-warm": "color",
+      "--link": "color",
+      "--highlight": "color",
+      "--border": "color",
+      "--on-accent": "color",
+      "--shadow-sm": "shadow",
+      "--shadow-md": "shadow",
+      "--shadow-lg": "shadow",
+      "--shadow-pop": "shadow",
+      "--radius-card": "radius",
+      "--radius-modal": "radius",
+      "--radius-chip": "radius",
+      "--radius-pill": "radius",
+      "--radius-sm": "radius",
+      "--space-xs": "spacing",
+      "--space-sm": "spacing",
+      "--space-md": "spacing",
+      "--space-lg": "spacing",
+      "--space-xl": "spacing",
+      "--space-2xl": "spacing",
+      "--font-sans": "font",
+      "--font-display": "font",
+      "--font-slim": "font",
+      "--font-brush": "font",
+      "--font-chalk": "font",
+      "--font-stamp": "font",
+      "--font-numeral": "font",
+      "--fs-display": "font",
+      "--fs-h1": "font",
+      "--fs-h2": "font",
+      "--fs-h3": "spacing",
+      "--fs-lead": "spacing",
+      "--fs-body": "spacing",
+      "--fs-sm": "spacing",
+      "--fs-eyebrow": "spacing",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-body": "font"
+    },
+    "fontFamilies": [
+      "Blauer Brush",
+      "Caferus Slim",
+      "Chalkiez",
+      "Chaloopswoo",
+      "Lufga",
+      "Summer Bold",
+      "Zupa Lumpa"
+    ]
+  }
+}

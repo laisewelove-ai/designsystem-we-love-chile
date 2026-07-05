@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .list { display:flex; flex-direction:column; gap:9px; }
+  .r { display:flex; align-items:center; gap:12px; }
+  .chip { width:30px; height:30px; border-radius:8px; box-shadow:var(--shadow-sm); flex:none; }
+  .tok { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--fg1); font-weight:600; width:120px; }
+  .desc { font-size:12px; color:var(--fg2); }
+</style></head>
+<body>
+  <p class="card-label">Semantic roles</p>
+  <div class="list">
+    <div class="r"><span class="chip" style="background:var(--bg);border:1px solid var(--border)"></span><span class="tok">--bg</span><span class="desc">page canvas · Alabaster</span></div>
+    <div class="r"><span class="chip" style="background:var(--surface);border:1px solid var(--border)"></span><span class="tok">--surface</span><span class="desc">card surface · warm cream</span></div>
+    <div class="r"><span class="chip" style="background:var(--fg1)"></span><span class="tok">--fg1</span><span class="desc">primary text · Space Cadet</span></div>
+    <div class="r"><span class="chip" style="background:var(--fg2)"></span><span class="tok">--fg2</span><span class="desc">secondary text · ink 62%</span></div>
+    <div class="r"><span class="chip" style="background:var(--accent)"></span><span class="tok">--accent</span><span class="desc">primary action · Imperial Red</span></div>
+    <div class="r"><span class="chip" style="background:var(--link)"></span><span class="tok">--link</span><span class="desc">links / alt action · Green Blue</span></div>
+    <div class="r"><span class="chip" style="background:var(--highlight)"></span><span class="tok">--highlight</span><span class="desc">highlight · Chinese Yellow</span></div>
+    <div class="r"><span class="chip" style="background:var(--border)"></span><span class="tok">--border</span><span class="desc">warm hairline · never cool gray</span></div>
+  </div>
+</body></html>

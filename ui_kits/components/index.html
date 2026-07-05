@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit — Components" name="Component kit — marketing surface" subtitle="Interactive WLC component gallery: hero, tour cards, stats, chips, buttons, seals" viewport="1080x560" -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WLC — Component kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="../../wlc-icons.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { font-family: var(--font-sans); color: var(--fg1); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 80px; }
+  .section { padding: 40px 0 8px; }
+  .section > .lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--fg3); margin: 0 0 18px; border-top: 1px solid var(--border); padding-top: 22px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--wlc-space-cadet); color: #fff; padding: 13px 22px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); z-index: 50;
+    display: flex; align-items: center; gap: 9px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="Foundations.jsx"></script>
+<script type="text/babel" src="Buttons.jsx"></script>
+<script type="text/babel" src="Chips.jsx"></script>
+<script type="text/babel" src="Cards.jsx"></script>
+<script type="text/babel" src="Stats.jsx"></script>
+<script type="text/babel">
+const { useState } = React;
+
+function Hero({ onCta }) {
+  return (
+    <div style={{ background: "var(--wlc-space-cadet)", borderRadius: 28, padding: "48px 44px",
+      position: "relative", overflow: "hidden", marginTop: 28 }}>
+      <div style={{ position: "absolute", right: -10, top: -20, opacity: .9 }}>
+        <WLCArt name="bandeira-painel-multicor" width={150} onDark />
+      </div>
+      <div style={{ position: "absolute", right: 150, bottom: -30, opacity: .85 }}>
+        <WLCArt name="shuttle-van" width={230} onDark />
+      </div>
+      <Eyebrow color="var(--wlc-chinese-yellow)">Temporada de neve 2026</Eyebrow>
+      <h1 style={{ fontSize: 52, color: "#fff", margin: "12px 0 6px", maxWidth: 620, lineHeight: 1.02 }}>
+        Sua primeira vez na neve começa aqui.</h1>
+      <p style={{ fontFamily: "var(--font-slim)", fontSize: 20, color: "var(--wlc-powder-blue)",
+        maxWidth: 480, margin: "0 0 26px" }}>
+        A gente cuida do ônibus, do ingresso e do roteiro. Você cuida da memória.</p>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <WLCButton variant="primary" size="lg" icon="estrela-bussola" onClick={onCta}>Montar minha viagem</WLCButton>
+        <WLCButton variant="yellow" size="lg">Ver passeios</WLCButton>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [toast, setToast] = useState(null);
+  const fire = (msg) => { setToast(msg); clearTimeout(window.__t); window.__t = setTimeout(() => setToast(null), 2200); };
+
+  return (
+    <React.Fragment>
+    {toast && <div className="toast"><WLCIcon name="estrela-bussola" size={16} color="var(--wlc-chinese-yellow)" />{toast}</div>}
+    <div className="wrap">
+      {/* top bar */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 22 }}>
+        <img src="../../assets/logos/wlc-logo-horizontal-roxo.png" alt="We Love Chile" style={{ height: 34 }} />
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <WLCButton variant="ghost">Passeios</WLCButton>
+          <WLCButton variant="ghost">Como funciona</WLCButton>
+          <WLCButton variant="secondary" size="sm" onClick={() => fire("Abrindo o WhatsApp da WLC…")}>Falar com a gente</WLCButton>
+        </div>
+      </div>
+
+      <Hero onCta={() => fire("Bora! Montando seu roteiro de neve…")} />
+
+      <div className="section">
+        <p className="lbl">Tour cards · o card de passeio</p>
+        <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
+          <WLCTourCard eyebrow="Cordilheira" title="Valle Nevado" meta="Dia inteiro · transporte + ingresso"
+            price="R$ 690" priceNote="por pessoa" icon="silhueta-andes" headerColor="var(--wlc-green-blue)"
+            badge="Mais vendido" onReserve={() => fire("Valle Nevado adicionado ao seu roteiro ✓")} />
+          <WLCTourCard eyebrow="Família" title="Farellones" meta="Meio dia · primeira neve, sem fila"
+            price="R$ 520" priceNote="por pessoa" icon="nuvem-vermelha" headerColor="var(--wlc-terra-cotta)"
+            onReserve={() => fire("Farellones adicionado ao seu roteiro ✓")} />
+          <WLCTourCard eyebrow="Noturno" title="Tour astronômico" meta="Vale do Elqui · observatório"
+            price="R$ 540" priceNote="por pessoa" icon="estrela-bussola" headerColor="var(--wlc-midnight)"
+            onReserve={() => fire("Tour astronômico adicionado ao seu roteiro ✓")} />
+        </div>
+      </div>
+
+      <div className="section">
+        <p className="lbl">Stat band · números grandes em Chinese Yellow</p>
+        <div style={{ background: "var(--surface)", borderRadius: 20, padding: "30px 34px",
+          display: "flex", gap: 48, flexWrap: "wrap", boxShadow: "var(--shadow-sm)" }}>
+          <WLCStat value="2.640m" label="de altitude no Valle Nevado" icon="silhueta-andes" color="var(--wlc-green-blue)" />
+          <WLCStat value="+8.000" label="brasileiros levados à neve" icon="bandeira-mastro" color="var(--wlc-imperial-red)" />
+          <WLCStat value="4,9★" label="avaliação média dos passeios" icon="estrela-bussola" color="var(--wlc-chinese-yellow)" />
+        </div>
+      </div>
+
+      <div className="section">
+        <p className="lbl">Chips & tags</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <WLCChip tone="yellow" icon="estrela-bussola">Aventura</WLCChip>
+          <WLCChip tone="powder" icon="nuvem-vermelha">Neve garantida</WLCChip>
+          <WLCChip tone="skob" icon="arvore-pinheiro">Natureza</WLCChip>
+          <WLCChip tone="midnight" icon="taca-vinho">Gastronomia</WLCChip>
+          <WLCChip tone="red">3 vagas restantes</WLCChip>
+          <WLCChip tone="outline">Saída de São Paulo</WLCChip>
+          <WLCChip tone="outline">Tudo incluso</WLCChip>
+        </div>
+      </div>
+
+      <div className="section">
+        <p className="lbl">Buttons · todas as variantes</p>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+          <WLCButton variant="primary" icon="estrela-bussola">Reservar agora</WLCButton>
+          <WLCButton variant="secondary">Ver roteiro</WLCButton>
+          <WLCButton variant="yellow">WhatsApp</WLCButton>
+          <WLCButton variant="blue">Confiança garantida</WLCButton>
+          <WLCButton variant="ghost">Saiba mais →</WLCButton>
+        </div>
+      </div>
+
+      <div className="section">
+        <p className="lbl">Seals & badges · carimbos de destino</p>
+        <div style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center" }}>
+          <WLCSeal title="El Colorado" sub="Destino WLC" icon="silhueta-andes" bg="var(--wlc-chinese-yellow)" fg="var(--wlc-space-cadet)" />
+          <WLCSeal title="Portillo" sub="Aventura" icon="arvore-pinheiro" bg="var(--wlc-skobeloff)" fg="#fff" />
+          <WLCSeal title="Atacama" sub="2026" icon="cactus" bg="var(--wlc-imperial-red)" fg="#fff" />
+          <WLCSeal title="Valle Nevado" sub="Top neve" icon="nuvem-vermelha" bg="var(--wlc-green-blue)" fg="#fff" />
+        </div>
+      </div>
+    </div>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

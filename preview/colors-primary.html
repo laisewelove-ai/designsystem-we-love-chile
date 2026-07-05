@@ -1,44 +1,24 @@
+<!-- @dsCard group="Colors" -->
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<title>WLC · Cores Primárias</title>
-<link rel="stylesheet" href="../colors_and_type.css">
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="_card.css">
 <style>
-  html, body { margin: 0; padding: 0; background: var(--wlc-alabaster); }
-  .frame { padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
-  .label { font-family: var(--font-sans); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-weight: 700; }
-  .row { display: flex; gap: 16px; flex-wrap: wrap; }
-  .swatch { display: flex; flex-direction: column; gap: 6px; }
-  .chip { width: 160px; height: 90px; border-radius: 14px; box-shadow: var(--shadow-sm); }
-  .name { font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--fg-1); }
-  .hex  { font-family: monospace; font-size: 11px; color: var(--fg-3); }
-  .role { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); }
-</style>
-</head>
+  .sw { flex:1; border-radius:14px; padding:14px; min-height:128px; display:flex; flex-direction:column; justify-content:flex-end; box-shadow: var(--shadow-sm); }
+  .nm { font-weight:700; font-size:14px; }
+  .hex { font-size:11px; opacity:.75; margin-top:2px; }
+  .role { font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; margin-bottom:auto; opacity:.7; }
+  .note { margin-top:14px; font-size:12px; color:var(--fg2); }
+  .note b { color:var(--fg1); font-weight:700; }
+</style></head>
 <body>
-<div class="frame">
-  <div class="label">Cores Primárias WLC</div>
-  <div class="row">
-    <div class="swatch">
-      <div class="chip" style="background:#E74041;"></div>
-      <div class="role">CTA · destaque</div>
-      <div class="name">Imperial Red</div>
-      <div class="hex">#E74041</div>
-    </div>
-    <div class="swatch">
-      <div class="chip" style="background:#242258;"></div>
-      <div class="role">âncora · texto</div>
-      <div class="name">Space Cadet</div>
-      <div class="hex">#242258</div>
-    </div>
-    <div class="swatch">
-      <div class="chip" style="background:#F5EFE8; border:1px solid #E6DDD3;"></div>
-      <div class="role">fundo principal</div>
-      <div class="name">Alabaster</div>
-      <div class="hex">#F5EFE8</div>
-    </div>
+  <p class="card-label">Core palette · the 60–30–10 trio</p>
+  <div class="row" style="gap:14px; flex-wrap:nowrap;">
+    <div class="sw" style="background:var(--wlc-alabaster); color:var(--wlc-space-cadet); border:1px solid var(--border)">
+      <span class="role">60% · canvas</span><span class="nm">Alabaster</span><span class="hex">#F5EFE8</span></div>
+    <div class="sw" style="background:var(--wlc-space-cadet); color:#fff;">
+      <span class="role">30% · anchor</span><span class="nm">Space Cadet</span><span class="hex">#242258</span></div>
+    <div class="sw" style="background:var(--wlc-imperial-red); color:#fff;">
+      <span class="role">10% · primary</span><span class="nm">Imperial Red</span><span class="hex">#E74041</span></div>
   </div>
-</div>
-</body>
-</html>
+  <p class="note"><b>60</b> Alabaster · <b>30</b> Space Cadet or Green Blue · <b>10</b> Imperial Red or Chinese Yellow. Red is never used for body text.</p>
+</body></html>

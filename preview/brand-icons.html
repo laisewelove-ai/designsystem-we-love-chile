@@ -1,45 +1,30 @@
+<!-- @dsCard group="Brand" -->
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>WLC · Ícones</title>
-<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<script src="../wlc-icons.js"></script>
 <style>
-  html, body { margin: 0; padding: 0; background: var(--wlc-alabaster); }
-  .frame { padding: 20px 24px; }
-  .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-3); font-family: var(--font-sans); margin-bottom: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(10, 64px); gap: 12px; }
-  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .icon-box { width: 56px; height: 56px; background: var(--bg-2); border-radius: 12px; border: 1px solid var(--wlc-alabaster-mid); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
-  .icon-box img { width: 36px; height: 36px; object-fit: contain; }
-  .icon-num { font-size: 9px; font-family: monospace; color: var(--fg-3); }
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px 10px; }
+  .ic { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .ic svg { width: 38px; height: 38px; display: block; }
+  .nm { font-size: 8.5px; color: var(--fg3); text-align: center; line-height: 1.1; }
 </style>
 </head>
 <body>
-<div class="frame">
-  <div class="label">Ícones SVG da Marca (20)</div>
-  <div class="grid">
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (1).svg"></div><div class="icon-num">01</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (2).svg"></div><div class="icon-num">02</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (3).svg"></div><div class="icon-num">03</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (4).svg"></div><div class="icon-num">04</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (5).svg"></div><div class="icon-num">05</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (6).svg"></div><div class="icon-num">06</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (7).svg"></div><div class="icon-num">07</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (8).svg"></div><div class="icon-num">08</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (9).svg"></div><div class="icon-num">09</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (10).svg"></div><div class="icon-num">10</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (11).svg"></div><div class="icon-num">11</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (12).svg"></div><div class="icon-num">12</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (13).svg"></div><div class="icon-num">13</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (14).svg"></div><div class="icon-num">14</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (15).svg"></div><div class="icon-num">15</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (16).svg"></div><div class="icon-num">16</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (17).svg"></div><div class="icon-num">17</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (18).svg"></div><div class="icon-num">18</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (19).svg"></div><div class="icon-num">19</div></div>
-    <div class="icon-cell"><div class="icon-box"><img src="../assets/icons/¡cone (20).svg"></div><div class="icon-num">20</div></div>
-  </div>
-</div>
+  <p class="card-label">Brand iconography · 20 SVG silhouettes, recolored on brand</p>
+  <div class="grid" id="grid"></div>
+  <script>
+    const labels = {"silhueta-andes":"andes","cordilheira-bicolor":"cordilheira","arvore-pinheiro":"pinheiro","araucaria-vermelha":"araucária","cactus":"cactus","nuvem-vermelha":"nuvem","estrela-bussola":"bússola","binoculos":"binóculos","bandeira-mastro":"bandeira","bandeirinha":"bandeirinha","mapa-chile":"mapa","casa-tradicional":"casa","igreja-pampa":"igreja","predio":"prédio","escadaria":"escadaria","lapide-pedra":"templo","taca-vinho":"taça","panela":"panela","sombrinha-praia":"sombrinha","cordilheira-vermelha":"cordilheira 2"};
+    const order = ["silhueta-andes","cordilheira-bicolor","arvore-pinheiro","araucaria-vermelha","cactus","nuvem-vermelha","estrela-bussola","binoculos","bandeira-mastro","bandeirinha","mapa-chile","casa-tradicional","igreja-pampa","predio","escadaria","lapide-pedra","taca-vinho","panela","sombrinha-praia","cordilheira-vermelha"];
+    const colors = ["#E74041","#242258","#2164AE","#FCB415","#027071","#7C287B","#EB6952","#2164AE","#E74041","#027071"];
+    const g = document.getElementById('grid');
+    order.forEach((n,i)=>{
+      const el = document.createElement('div'); el.className='ic';
+      el.innerHTML = `<span style="color:${colors[i%colors.length]}">${WLC.icon(n)}</span><span class="nm">${labels[n]}</span>`;
+      g.appendChild(el);
+    });
+  </script>
 </body>
 </html>
